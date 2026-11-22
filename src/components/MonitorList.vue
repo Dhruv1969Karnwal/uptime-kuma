@@ -122,7 +122,7 @@
                 <div v-for="i in 8" :key="i" class="skeleton-row" aria-hidden="true"></div>
             </div>
             <div v-else-if="Object.keys($root.monitorList).length === 0" class="list-empty">
-                <font-awesome-icon icon="activity" aria-hidden="true" />
+                <font-awesome-icon icon="heartbeat" aria-hidden="true" />
                 <p>
                     {{ $t("No Monitors, please") }}
                     <router-link to="/add">{{ $t("add one") }}</router-link>
