@@ -16,9 +16,14 @@
         <!-- A hidden textarea for copying text on non-https -->
         <textarea ref="hiddenTextarea" style="position: fixed; left: -999999px; top: -999999px"></textarea>
 
-        <a class="btn btn-outline-primary" @click="copyToClipboard(model)">
-            <font-awesome-icon :icon="icon" />
-        </a>
+        <button
+            type="button"
+            class="btn btn-outline-primary"
+            :aria-label="$t('Copy to Clipboard')"
+            @click="copyToClipboard(model)"
+        >
+            <font-awesome-icon :icon="icon" aria-hidden="true" />
+        </button>
     </div>
 </template>
 

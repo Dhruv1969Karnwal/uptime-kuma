@@ -5,6 +5,7 @@
             v-model="model"
             :type="visibility"
             class="form-control"
+            v-bind="$attrs"
             :placeholder="placeholder"
             :maxlength="maxlength"
             :autocomplete="autocomplete"
@@ -12,17 +13,22 @@
             :readonly="readonly"
         />
 
-        <a v-if="visibility == 'password'" class="btn btn-outline-primary" @click="showInput()">
-            <font-awesome-icon icon="eye" />
-        </a>
-        <a v-if="visibility == 'text'" class="btn btn-outline-primary" @click="hideInput()">
-            <font-awesome-icon icon="eye-slash" />
-        </a>
+        <button
+            type="button"
+            class="btn btn-outline-primary"
+            :aria-label="visibility == 'password' ? $t('Show Password') : $t('Hide Password')"
+            @click="toggleVisibility()"
+        >
+            <font-awesome-icon :icon="visibility == 'password' ? 'eye' : 'eye-slash'" aria-hidden="true" />
+        </button>
     </div>
 </template>
 
 <script>
 export default {
+    // `id` (and anything else not declared below) must land on the <input>, so a
+    // <label for="…"> in the caller resolves to the control instead of this wrapper.
+    inheritAttrs: false,
     props: {
         /** The value of the input */
         modelValue: {
@@ -73,18 +79,12 @@ export default {
     created() {},
     methods: {
         /**
-         * Show users input in plain text
+         * Switch between plain text and censored input without replacing the
+         * button, so keyboard focus stays on the control after activation.
          * @returns {void}
          */
-        showInput() {
-            this.visibility = "text";
-        },
-        /**
-         * Censor users input
-         * @returns {void}
-         */
-        hideInput() {
-            this.visibility = "password";
+        toggleVisibility() {
+            this.visibility = this.visibility === "password" ? "text" : "password";
         },
     },
 };

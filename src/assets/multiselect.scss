@@ -9,7 +9,7 @@
 
 .multiselect__tags {
     border-radius: 1.5rem;
-    border: 1px solid #ced4da;
+    border: 1px solid var(--k-line-strong);
     min-height: 38px;
     padding: 6px 40px 0 8px;
 }
@@ -19,12 +19,12 @@
 }
 
 .multiselect__option--highlight {
-    background: $primary !important;
+    background: var(--k-accent) !important;
     color: $dark-font-color2 !important;
 }
 
 .multiselect__option--highlight::after {
-    background: $primary !important;
+    background: var(--k-accent) !important;
     color: $dark-font-color2 !important;
 }
 
@@ -32,7 +32,7 @@
     border-radius: $border-radius;
     margin-bottom: 0;
     padding: 6px 26px 6px 10px;
-    background: $primary !important;
+    background: var(--k-accent) !important;
 }
 
 .multiselect__placeholder {
